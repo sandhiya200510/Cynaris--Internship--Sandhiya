@@ -1,1 +1,1 @@
-# cynaris-internship-sandhiya
+# Cynaris-Internship-Sandhiya
