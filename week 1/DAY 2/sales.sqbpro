@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/Sandhiya S/OneDrive/Desktop/cynaris solution/week 1/day 1/sales.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="3319"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="customers" custom_title="0" dock_id="1" table="4,9:maincustomers"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011800ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="INNER*">SELECT c.name AS customer, p.name AS product, o.order_id, o.status
+FROM orders o
+INNER JOIN customers c ON c.customer_id = o.customer_id
+INNER JOIN products  p ON p.product_id  = o.product_id;</sql><sql name="LEFT*">SELECT c.name AS customer, o.order_id, o.status
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'Pending'
+ORDER BY c.customer_id;</sql><sql name="RIGHT*">SELECT c.name AS customer, o.order_id, o.status
+FROM customers c
+RIGHT JOIN orders o ON o.customer_id = c.customer_id AND c.city = 'Delhi'
+ORDER BY o.order_id;</sql><sql name="FULL OUTER*">SELECT c.name AS customer, o.order_id, o.status
+FROM customers c
+FULL OUTER JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'Pending'
+ORDER BY c.customer_id, o.order_id;
+</sql><sql name="DUPLICATE ROWS(PROBLEM)*">SELECT c.name
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id;
+</sql><sql name="DISTINCT*">SELECT DISTINCT c.name
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id;</sql><sql name="GROUP BY*">SELECT c.name,
+       COUNT(*)                  AS orders_placed,
+       SUM(o.quantity * p.price) AS total_spent
+FROM customers c
+JOIN orders   o ON o.customer_id = c.customer_id
+JOIN products p ON p.product_id  = o.product_id
+GROUP BY c.customer_id, c.name
+ORDER BY c.name;</sql><sql name="SAME CITY*">SELECT c1.name AS customer_1, c2.name AS customer_2, c1.city
+FROM customers c1
+JOIN customers c2
+  ON c1.city = c2.city
+ AND c1.customer_id &lt; c2.customer_id
+ORDER BY c1.city;</sql><sql name="REPEAT ORDER*">SELECT c.name AS customer,
+       o1.order_id AS first_order,
+       o2.order_id AS second_order,
+       CAST(julianday(o2.order_date) - julianday(o1.order_date) AS INTEGER) AS days_between
+FROM orders o1
+JOIN orders o2
+  ON o1.customer_id = o2.customer_id
+ AND o1.order_id &lt; o2.order_id
+JOIN customers c ON c.customer_id = o1.customer_id
+ORDER BY c.name;</sql><sql name="TABLE ALIASES*">SELECT c.name                AS customer,
+       p.name                AS product,
+       o.quantity * p.price  AS order_value
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+JOIN products  p ON p.product_id  = o.product_id
+ORDER BY order_value DESC;</sql><current_tab id="9"/></tab_sql></sqlb_project>
