@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="day3.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="3319"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="customers" custom_title="0" dock_id="1" table="4,9:maincustomers"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011800ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="COUNT">SELECT COUNT(*) AS total_orders
+FROM orders
+WHERE status = 'Delivered';</sql><sql name="SUM*">SELECT SUM(quantity) AS total_units
+FROM orders
+WHERE status &lt;&gt; 'Cancelled';</sql><sql name="AVG*">SELECT AVG(price) AS avg_price
+FROM products
+WHERE category = 'Electronics';</sql><sql name="MAX*">SELECT MAX(price) AS highest_price
+FROM products
+WHERE category = 'Furniture';</sql><sql name="MIN*">SELECT MIN(price) AS lowest_price
+FROM products
+WHERE category = 'Accessories';</sql><sql name="COUNT DISTINCT*">SELECT COUNT(DISTINCT customer_id) AS unique_customers
+FROM orders
+WHERE status = 'Pending';
+</sql><sql name="TOTAL REVENUE*">SELECT SUM(o.quantity * p.price) AS total_revenue
+FROM orders o
+JOIN products p ON o.product_id = p.product_id;</sql><sql name="AVG ORDER VALUE*">SELECT AVG(o.quantity * p.price) AS avg_order_value
+FROM orders o
+JOIN products p ON o.product_id = p.product_id;</sql><sql name="GROUP BY REGION *">SELECT c.city AS region, SUM(o.quantity) AS total_units
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+GROUP BY c.city;</sql><sql name="GROUP BY CATEGORY*">SELECT p.category, SUM(o.quantity) AS total_units
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+GROUP BY p.category;</sql><sql name="GROUP BY MONTH*">SELECT strftime('%m', order_date) AS month, SUM(quantity) AS total_units
+FROM orders
+GROUP BY month
+ORDER BY month;</sql><sql name="GROUP BY ALL THREE*">SELECT c.city AS region, p.category, strftime('%m', o.order_date) AS month,
+       SUM(o.quantity) AS total_units
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p ON o.product_id = p.product_id
+GROUP BY c.city, p.category, month;</sql><sql name="HAVING REGION*">SELECT c.city AS region, COUNT(*) AS total_orders
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+GROUP BY c.city
+HAVING COUNT(*) &gt; 2;</sql><sql name="HAVING CATEGORY*">SELECT p.category, SUM(o.quantity) AS total_units
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+GROUP BY p.category
+HAVING SUM(o.quantity) &gt; 10;</sql><sql name="HAVING MONTH*">SELECT strftime('%m', order_date) AS month, SUM(quantity) AS total_units
+FROM orders
+GROUP BY month
+HAVING SUM(quantity) &gt; 5;</sql><sql name="WINDOW SUM OVER*">SELECT order_id, quantity,
+       SUM(quantity) OVER () AS total_quantity
+FROM orders;
+</sql><sql name="WINDOW RUNNING TOTAL*">SELECT order_id, order_date, quantity,
+       SUM(quantity) OVER (ORDER BY order_date) AS running_total
+FROM orders;</sql><current_tab id="16"/></tab_sql></sqlb_project>
