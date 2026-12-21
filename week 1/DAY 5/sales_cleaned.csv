@@ -1,0 +1,13 @@
+order_id,customer,city,product,category,quantity,price,order_date,ship_date,status,discount,total
+1001,Aarav Sharma,Mumbai,Laptop Pro 14,Electronics,1,85000.0,2026-01-05,2026-01-07,Delivered,0.05,85000.0
+1002,Anita Desai,Delhi,Wireless Mouse,Accessories,3,1200.0,2026-01-18,2026-01-20,Delivered,0.0,3600.0
+1003,Rohan Mehta,Bengaluru,Smartphone X,Electronics,1,45000.0,2026-02-02,2026-02-04,Shipped,0.1,45000.0
+1004,Priya Nair,Chennai,Office Chair,Furniture,2,9500.0,2026-02-14,Not shipped,Pending,0.0,19000.0
+1005,Vikram Singh,Delhi,Standing Desk,Furniture,1,22000.0,2026-02-27,2026-03-01,Delivered,0.0,22000.0
+1006,Sneha Iyer,Bengaluru,USB-C Hub,Accessories,4,2800.0,2026-03-09,2026-03-10,Delivered,0.0,11200.0
+1007,Arjun Reddy,Hyderabad,Noise-Cancel Headset,Electronics,2,12000.0,2026-03-21,Not shipped,Cancelled,0.0,24000.0
+1008,Aarav Sharma,Mumbai,Desk Lamp,Furniture,5,1800.0,2026-04-03,2026-04-05,Delivered,0.15,9000.0
+1009,Rohan Mehta,Bengaluru,Laptop Pro 14,Electronics,1,85000.0,2026-04-22,Not shipped,Pending,0.0,85000.0
+1010,Meera Kapoor,Mumbai,Smartphone X,Electronics,2,45000.0,2026-05-11,2026-05-13,Shipped,0.05,90000.0
+1011,Vikram Singh,Delhi,Wireless Mouse,Accessories,10,1200.0,2026-06-01,2026-06-02,Delivered,0.2,12000.0
+1012,Anita Desai,Delhi,Noise-Cancel Headset,Electronics,1,12000.0,2026-06-15,Not shipped,Pending,0.0,12000.0
