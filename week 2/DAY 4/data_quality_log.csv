@@ -1,0 +1,8 @@
+Column,Problem,Decision
+unit_price_inr,20 missing,Filled with mean
+delivery_days,25 missing,Filled with median (has extreme values)
+payment_terms,15 missing,Filled with mode (text column)
+order_date,12 missing,Forward fill (file is sorted by date)
+delivery_days,3 outliers,Capped at IQR limit
+return_qty,4 outliers,Capped at IQR limit
+category,35 spellings for 10 categories,"Stripped spaces, fixed case and typos"

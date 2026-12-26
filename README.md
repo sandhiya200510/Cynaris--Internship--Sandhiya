@@ -1,1 +1,0 @@
-# Cynaris-Internship-Sandhiya

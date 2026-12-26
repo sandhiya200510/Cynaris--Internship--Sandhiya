@@ -1,0 +1,14 @@
+order_id,customer_id,product_id,quantity,order_date,status
+1001,1,101,1,2026-01-05,Delivered
+1002,2,102,3,2026-01-18,Delivered
+1003,3,105,1,2026-02-02,Shipped
+1004,4,103,2,2026-02-14,Pending
+1005,5,104,1,2026-02-27,Delivered
+1006,6,106,4,2026-03-09,Delivered
+1007,7,107,2,2026-03-21,Cancelled
+1008,1,108,5,2026-04-03,Delivered
+1009,3,101,1,2026-04-22,Pending
+1010,8,105,2,2026-05-11,Shipped
+1011,5,102,10,2026-06-01,Delivered
+1012,2,107,1,2026-06-15,Pending
+1013,11,102,2,2026-06-20,Pending
